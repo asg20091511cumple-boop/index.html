@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canicaldes 2026 — Cursa de Canicròs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f9fc;
+      --card: #ffffff;
+      --primary: #ff6600;
+      --secondary: #cc5200;
+      --muted: #666;
+      --text: #111;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+      background-image: url('https://images.unsplash.com/photo-1554692918-08fa0fdc9d75');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+    }
+
+    header * { position: relative; z-index: 1; }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    section {
+      background: var(--card);
+      padding: 30px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--secondary);
+      color: white;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* Botons d'edició */
+    #edit-buttons {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 1000;
+    }
+    #edit-buttons button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-left: 5px;
+      font-weight: bold;
+    }
+    #edit-buttons button:hover {
+      background: var(--secondary);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="edit-buttons">
+    <button onclick="activarEdicio()">✏️ Editar</button>
+    <button onclick="desarCanvis()">💾 Desar</button>
+  </div>
+
+  <header>
+    <h1 id="titol" data-editable>Canicaldes 2026 — Cursa de Canicròs</h1>
+    <p id="subtitol" data-editable>Corre amb el teu millor amic 🐶 · 15 de març de 2026 · Caldes de Malavella</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>📍 Ubicació</h2>
+      <p id="ubicacio" data-editable>Recinte de la Fira de la Terra, Caldes de Malavella</p>
+    </section>
+
+    <section>
+      <h2>🏁 Categories</h2>
+      <ul id="categories" data-editable>
+        <li>Absolut masculí</li>
+        <li>Absolut femení</li>
+        <li>Canicròs infantil</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🎉 Què inclou</h2>
+      <p id="inclou" data-editable>
+        Tota l’activitat és gratuïta i inclou esmorzar, veterinari, ambulància, responsabilitat civil,
+        premis per als guanyadors i obsequis per a tots els participants.
+      </p>
+    </section>
+
+    <section>
+      <h2>📅 Data i hora</h2>
+      <p id="data" data-editable>Diumenge, 15 de març de 2026 · Sortida a les 9:30 h</p>
+    </section>
+
+    <section>
+      <h2>📧 Contacte</h2>
+      <p id="contacte" data-editable>Correu: <a href="mailto:canicaldes2026@outlook.com">canicaldes2026@outlook.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Canicaldes — Organització de la Cursa de Canicròs</p>
+  </footer>
+
+  <script>
+    // Activa l'edició dels textos
+    function activarEdicio() {
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.contentEditable = true;
+        el.style.border = '1px dashed #0074d9';
+        el.style.padding = '4px';
+      });
+      alert("Ara pots editar els textos directament. Quan acabis, fes clic a 'Desar'.");
+    }
+
+    // Desa els canvis localment
+    function desarCanvis() {
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        localStorage.setItem(el.id, el.innerHTML);
+        el.contentEditable = false;
+        el.style.border = 'none';
+      });
+      alert("Canvis desats! Recarrega la pàgina per veure'ls.");
+    }
+
+    // Carrega els canvis guardats
+    window.onload = function() {
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        const saved = localStorage.getItem(el.id);
+        if (saved) el.innerHTML = saved;
+      });
+    };
+  </script>
+</body>
+</html>
